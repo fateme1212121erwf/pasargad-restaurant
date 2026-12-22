@@ -1,0 +1,6 @@
+{
+  "name": "رستوران پاسارگاد",
+  "description": "وب‌سایت نمایشی رستوران مجلل ایرانی پاسارگاد در تهران؛ تجربه شکوه طعم اصیل ایرانی با طراحی لوکس و فارسی راست‌به‌چپ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
