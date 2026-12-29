@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CalendarCheck, CheckCircle2, Users } from 'lucide-react';
 import { SPECIAL_EXPERIENCES } from '../data/pasargadData';
 import { OrnamentalDivider } from './PasargadLogo';
+import { toPersianDigits } from '../utils/format';
 
 export const ReservationSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -67,7 +68,7 @@ export const ReservationSection: React.FC = () => {
                 <p className="text-[15px] leading-relaxed text-[#D9C5A6]/85 max-w-md mx-auto">
                   {submitted.name} گرامی، درخواست نمایشی شما برای{' '}
                   <span className="text-[#F6F1E9] font-medium tabular-nums-fa">
-                    {submitted.guests} مهمان
+                    {toPersianDigits(submitted.guests)} مهمان
                   </span>{' '}
                   در تاریخ{' '}
                   <span className="text-[#F6F1E9] font-medium" dir="ltr">
@@ -97,7 +98,7 @@ export const ReservationSection: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label htmlFor="res-name" className="block text-xs text-[#D9C5A6] mb-1.5">
@@ -140,7 +141,7 @@ export const ReservationSection: React.FC = () => {
                       dir="ltr"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full min-h-[46px] border border-[#D9C5A6]/20 bg-[#171513] px-3 text-sm text-[#F6F1E9] focus:border-[#B59670] focus:outline-none"
+                      className="w-full min-h-[46px] border border-[#D9C5A6]/20 bg-[#171513] px-3 text-sm text-[#F6F1E9] [color-scheme:dark] focus:border-[#B59670] focus:outline-none"
                     />
                   </div>
 
@@ -331,7 +332,7 @@ export const LoyaltyClubSection: React.FC = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleJoin} className="space-y-4">
+              <form onSubmit={handleJoin} noValidate className="space-y-4">
                 <div>
                   <label htmlFor="club-name" className="block text-xs text-[#D9C5A6] mb-1.5">
                     نام و نام خانوادگی (نمایشی)

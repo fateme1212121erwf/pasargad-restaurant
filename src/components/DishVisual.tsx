@@ -117,7 +117,9 @@ export const DishVisual: React.FC<DishVisualProps> = ({
     );
   }
 
-  const palette = TONE_PALETTES[(dish.toneVariant - 1) % TONE_PALETTES.length];
+  const palette =
+    TONE_PALETTES[Math.abs(dish.toneVariant - 1) % TONE_PALETTES.length] ??
+    TONE_PALETTES[0];
 
   return (
     <div

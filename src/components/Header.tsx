@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { PasargadLogo } from './PasargadLogo';
+import { toPersianDigits } from '../utils/format';
 
 interface HeaderProps {
   cartCount: number;
@@ -27,8 +28,6 @@ export const Header: React.FC<HeaderProps> = ({ cartCount, onOpenCart }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toPersianDigits = (n: number) =>
-    n.toString().replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 
   return (
     <header

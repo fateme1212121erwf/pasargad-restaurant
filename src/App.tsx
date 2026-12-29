@@ -260,7 +260,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 right-4 sm:right-6 z-50 flex items-center gap-3 border border-[#B59670]/55 bg-[#171513]/95 px-4 py-3 text-sm text-[#F6F1E9] shadow-xl backdrop-blur-sm animate-fade-up"
+          className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-3 border border-[#B59670]/55 bg-[#171513]/95 px-4 py-3 text-sm text-[#F6F1E9] shadow-xl backdrop-blur-sm animate-fade-up"
         >
           <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B59670]" aria-hidden="true" />
           <span>{toastMessage}</span>

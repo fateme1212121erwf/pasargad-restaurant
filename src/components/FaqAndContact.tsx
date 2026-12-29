@@ -4,7 +4,7 @@ import { DEMO_CONTACT, FAQ_ITEMS } from '../data/pasargadData';
 import { OrnamentalDivider, PasargadLogo } from './PasargadLogo';
 
 export const FaqSection: React.FC = () => {
-  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0].id);
+  const [openId, setOpenId] = useState<string | null>(FAQ_ITEMS[0]?.id ?? null);
 
   return (
     <section

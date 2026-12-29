@@ -4,14 +4,13 @@ import { MENU_CATEGORIES, MENU_ITEMS } from '../data/pasargadData';
 import { MenuCategoryId, MenuItem } from '../types';
 import { DishVisual } from './DishVisual';
 import { OrnamentalDivider } from './PasargadLogo';
+import { toPersianDigits } from '../utils/format';
 
 interface MenuSectionProps {
   onAddToCart: (dish: MenuItem) => void;
   onSelectDish: (dish: MenuItem) => void;
 }
 
-const toPersianDigits = (n: number) =>
-  n.toString().replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 
 export const SpecialsSection: React.FC<MenuSectionProps> = ({
   onAddToCart,

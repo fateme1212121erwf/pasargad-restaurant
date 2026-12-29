@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { CartItem } from '../types';
+import { toPersianDigits } from '../utils/format';
 
 interface CartDrawerProps {
   open: boolean;
@@ -11,8 +12,6 @@ interface CartDrawerProps {
   onClearCart: () => void;
 }
 
-const toPersianDigits = (n: number) =>
-  n.toString().replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
   open,
@@ -253,7 +252,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </div>
 
               {/* Customer Demo Form */}
-              <form id="demo-order-form" onSubmit={handleConfirm} className="space-y-3.5">
+              <form id="demo-order-form" onSubmit={handleConfirm} noValidate className="space-y-3.5">
                 <div>
                   <label htmlFor="order-name" className="block text-xs font-medium text-[#5C4E42] mb-1">
                     نام و نام خانوادگی (نمایشی)
